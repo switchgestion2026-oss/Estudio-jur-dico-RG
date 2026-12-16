@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2D4A'/%3E%3Cg fill='none' stroke='%23C9A24D' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' transform='translate%284 4%29'%3E%3Cpath d='M12 3v17M7 20h10M4 7h16M6 7l-3 7h6zM18 7l-3 7h6zM3 14a3 2 0 0 0 6 0M15 14a3 2 0 0 0 6 0'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0F2D4A">
 <title>Estudio Jurídico R.G · Boceto</title>
 <meta name="claude:search" content="Boceto navegable de una web institucional one-page para un estudio jurídico. Se recorre con scroll en actos: hero con balanza dorada dibujada en línea, preguntas que se ordenan, áreas de práctica como fichas de expediente, método con línea de progreso, preguntas frecuentes y cierre con CTA de WhatsApp. Estilo corporativo high-end navy con acento dorado y tipografía serif.">
 <meta name="description" content="Estudio Jurídico R.G en San Patricio del Chañar. Familia, Civil y Sucesiones. Atención presencial y online. Consultá por WhatsApp.">
@@ -182,6 +184,19 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:v
 .seal span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s cubic-bezier(.22,1,.36,1)}
 .seal:hover,.seal:focus-visible{gap:10px;background:var(--steel)}.seal:hover span,.seal:focus-visible span{max-width:120px}
 
+@media(max-width:860px){
+header.on{backdrop-filter:none;background:rgba(15,45,74,.97)}
+.marble{display:none}.hero{background:linear-gradient(160deg,#123657,#0F2D4A 60%)}
+.hero-img,.cab img,.end-img{filter:none!important}.file,.paper{box-shadow:0 6px 16px rgba(15,45,74,.14)}
+.wrap,.areas-in{padding-left:20px!important;padding-right:20px!important}
+h1,h2,h3{line-height:1.14;word-spacing:.04em;letter-spacing:.003em}
+body{line-height:1.62}
+.paper{font-size:19px;line-height:1.25;padding:13px 18px}
+.stat b{line-height:1.25}.page a{letter-spacing:.12em}.tab{letter-spacing:.2em}
+.intro p{font-size:25px;line-height:1.3}
+.file p{font-size:15px}.file li{font-size:13px;padding:3px 9px}
+.step h3{margin-bottom:2px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .hero-img{animation:none}.hero h1 .w i{transform:none}
 #dudas,#areas,#cierre{height:auto}.stage{position:static;height:auto;padding:80px 0}
@@ -292,7 +307,7 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:v
 const N='5492995750597';
 const wa=t=>'https://wa.me/'+N+'?text='+encodeURIComponent(t);
 document.querySelectorAll('.wa').forEach(a=>a.href=wa('Hola, quisiera hacer una consulta.'));
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,MOB=matchMedia('(max-width:860px),(pointer:coarse)').matches;
 const $=s=>document.querySelector(s);
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
@@ -352,26 +367,30 @@ const layout=()=>{const w=desk.clientWidth,wide=w>700,pw=wide?Math.min(400,w*.48
  return {tx:wide?-(w-pw)/2:0,gap:wide?74:52};};
 let L=layout();addEventListener('resize',()=>{L=layout();});
 document.querySelectorAll('.drw').forEach(d=>d.addEventListener('click',()=>{const i=+d.dataset.i,y=areas.offsetTop+(i+.5)/A.length*(areas.offsetHeight-innerHeight);go(y);}));
+let run=false,last=0;
+const near=(a,b)=>Math.abs(a-b)<.0015;
 const tick=()=>{
  hdr.classList.toggle('on',scrollY>40);
- if(RM){endT.classList.add('on');fw.forEach(w=>w.classList.add('on'));steps.forEach(s=>s.classList.add('on'));ans.classList.add('show');return requestAnimationFrame(tick);}
- const k=.1;
- sm.big=lerp(sm.big,scrollY*.35,k);big.style.transform=`translate(-50%,${sm.big}px)`;heroImg.style.translate=`0 ${-sm.big*.25}px`;
- sm.p=lerp(sm.p,clamp(prog(dudas)*1.5),k);const p=sm.p,e=1-(1-p)**3;
- papers.forEach((el,i)=>{const c=chaos[i],q=1-e;el.style.transform=`translate(calc(-50% + ${c.x*q+L.tx*e}px),${c.y*q+i*L.gap*e}px) rotate(${c.r*q}deg)`;});
+ if(RM){endT.classList.add('on');fw.forEach(w=>w.classList.add('on'));steps.forEach(s=>s.classList.add('on'));ans.classList.add('show');run=false;return;}
+ const k=MOB?.4:.1,tp=clamp(prog(dudas)*1.5),tr=track.getBoundingClientRect(),tm=clamp((innerHeight*.6-tr.top)/tr.height),tc=prog(cierre),tb=scrollY*.35;
+ const op=sm.p;
+ if(!MOB){sm.big=lerp(sm.big,tb,k);big.style.transform=`translate(-50%,${sm.big}px)`;heroImg.style.translate=`0 ${-sm.big*.25}px`;}
+ sm.p=lerp(sm.p,tp,k);const p=sm.p,e=1-(1-p)**3;
+ if(!near(op,p)||!last)papers.forEach((el,i)=>{const c=chaos[i],q=1-e;el.style.transform=`translate3d(calc(-50% + ${c.x*q+L.tx*e}px),${c.y*q+i*L.gap*e}px,0) rotate(${c.r*q}deg)`;});
  ans.classList.toggle('show',p>.85);
  setArea(Math.min(A.length-1,Math.floor(prog(areas)*A.length)));
- const r=track.getBoundingClientRect();sm.m=lerp(sm.m,clamp((innerHeight*.6-r.top)/r.height),k);
- track.style.setProperty('--m',sm.m);
+ sm.m=lerp(sm.m,tm,k);track.style.setProperty('--m',sm.m.toFixed(3));
  steps.forEach((s,i)=>s.classList.toggle('on',sm.m>=i/steps.length+.02));
- sm.c=lerp(sm.c,prog(cierre),k);endS.style.translate=`0 ${(.5-sm.c)*90}px`;
+ sm.c=lerp(sm.c,tc,k);if(!MOB)endS.style.translate=`0 ${(.5-sm.c)*90}px`;
  {const r=fr.getBoundingClientRect(),q=clamp((innerHeight*.85-r.top)/(innerHeight*.6));fw.forEach((w,i)=>w.classList.toggle('on',i<q*fw.length));}endT.classList.toggle('on',sm.c>.3);
- requestAnimationFrame(tick);
+ last=1;
+ if(near(sm.p,tp)&&near(sm.m,tm)&&near(sm.c,tc)&&(MOB||Math.abs(sm.big-tb)<.5))run=false;else requestAnimationFrame(tick);
 };
-requestAnimationFrame(tick);
+const wake=()=>{if(!run){run=true;requestAnimationFrame(tick);}};
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);wake();
 // scroll suave (Lenis si carga; si no, nativo)
 let lenis=null;
-addEventListener('DOMContentLoaded',()=>{if(!RM&&window.Lenis){lenis=new Lenis({lerp:.085,smoothWheel:true});const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);}});
+addEventListener('DOMContentLoaded',()=>{if(!RM&&!MOB&&window.Lenis){lenis=new Lenis({lerp:.085,smoothWheel:true});const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);}});
 const go=y=>lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:RM?'auto':'smooth'});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length<2)return;const el=document.querySelector(t);if(!el)return;e.preventDefault();go(el.getBoundingClientRect().top+scrollY);}));
 }
