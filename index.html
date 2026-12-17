@@ -8,6 +8,13 @@
 <title>Estudio Jurídico R.G · Boceto</title>
 <meta name="claude:search" content="Boceto navegable de una web institucional one-page para un estudio jurídico. Se recorre con scroll en actos: hero con balanza dorada dibujada en línea, preguntas que se ordenan, áreas de práctica como fichas de expediente, método con línea de progreso, preguntas frecuentes y cierre con CTA de WhatsApp. Estilo corporativo high-end navy con acento dorado y tipografía serif.">
 <meta name="description" content="Estudio Jurídico R.G en San Patricio del Chañar. Familia, Civil y Sucesiones. Atención presencial y online. Consultá por WhatsApp.">
+<link rel="canonical" href="https://rgestudiojuridico.com.ar/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Estudio Jurídico R.G · San Patricio del Chañar">
+<meta property="og:description" content="Familia, Civil y Sucesiones. Atención presencial y online. Consultá por WhatsApp.">
+<meta property="og:url" content="https://rgestudiojuridico.com.ar/">
+<meta property="og:image" content="https://rgestudiojuridico.com.ar/logo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"Estudio Jurídico R.G","url":"https://rgestudiojuridico.com.ar/","logo":"https://rgestudiojuridico.com.ar/logo.webp","email":"estudiojuridicogomezrosa2025@gmail.com","telephone":"+5492995750597","address":{"@type":"PostalAddress","streetAddress":"Malvinas Argentinas y Encinas 368","addressLocality":"San Patricio del Chañar","addressRegion":"Neuquén","addressCountry":"AR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"16:00"},"areaServed":"Neuquén","knowsAbout":["Derecho de Familia","Derecho Civil","Sucesiones","Derecho Laboral","Derecho Penal","Amparos","Previsional"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -37,7 +44,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;height:var(--h);transition:.3s;c
 header.on{background:rgba(15,45,74,.82);backdrop-filter:blur(10px);height:56px}
 header .wrap{height:100%;display:flex;align-items:center;gap:24px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 22px var(--serif);letter-spacing:.02em}
-.logo svg{width:30px;height:30px;color:var(--gold)}
+.logo img{height:44px;width:auto;transition:height .3s}header.on .logo img{height:38px}
 nav{margin-left:auto;display:flex;gap:26px}
 nav a{text-decoration:none;font:17px var(--serif);opacity:.85}nav a:hover{opacity:1;color:var(--gold2)}
 .burger{display:none;margin-left:auto;background:none;border:0;color:#fff;width:48px;height:48px}
@@ -172,6 +179,7 @@ nav a{text-decoration:none;font:17px var(--serif);opacity:.85}nav a:hover{opacit
 
 footer{background:#0a2238;color:#c7d3e0;padding:56px 0 28px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+footer .flogo{width:150px;height:auto}footer .mat{grid-column:1/-1;margin:0;font-size:12px;opacity:.7}
 footer h4{font:500 18px var(--serif);color:#fff;margin:0 0 10px}
 footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--gold2)}
 .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px}
@@ -185,7 +193,7 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:v
 .seal:hover,.seal:focus-visible{gap:10px;background:var(--steel)}.seal:hover span,.seal:focus-visible span{max-width:120px}
 
 @media(max-width:860px){
-.hero-img{max-height:15svh!important}.ctas .btn.sec{display:none}.logo{white-space:nowrap;font-size:19px}.logo svg{width:26px;height:26px}.hero>.wrap{padding-bottom:8px!important;gap:8px!important}.ctas{margin-top:14px!important}.sheet{height:auto!important}.page{position:relative!important;inset:auto!important;margin-top:14px;padding-top:22px!important;padding-bottom:14px}
+.hero-img{max-height:20svh!important}.ctas .btn.sec{display:none}.logo{white-space:nowrap;font-size:19px}.logo img{height:34px!important}.hero>.wrap{padding-bottom:8px!important;gap:8px!important}.ctas{margin-top:14px!important}.sheet{height:auto!important}.page{position:relative!important;inset:auto!important;margin-top:14px;padding-top:22px!important;padding-bottom:14px}
 .desk{margin-top:8svh!important}.paper{padding:10px 16px!important}.dhead{font-size:17px}
 .method h2{font-size:30px}.track{gap:14px!important}.step p{font-size:14px!important;line-height:1.5}.method{padding:64px 0 48px!important}
 .seal{height:52px;min-width:52px;padding:0 14px;right:14px;bottom:14px}.seal svg{width:22px;height:22px}
@@ -201,6 +209,25 @@ body{line-height:1.62}
 .file p{font-size:15px}.file li{font-size:13px;padding:3px 9px}
 .step h3{margin-bottom:2px}
 }
+/* perfil */
+.about{padding:clamp(64px,10svh,110px) 0;background:var(--paper)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph{position:relative;max-width:380px;width:100%;justify-self:center}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--mist)}
+.ph::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);z-index:-1}
+.ph{z-index:0}
+.about .eyebrow{color:#a8842f;margin-bottom:8px}
+.about h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:14px}
+.about p{color:var(--soft);max-width:34em;margin:0 0 14px}
+.mats{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:6px;font-size:15px}
+.mats li{padding-left:16px;border-left:1px solid var(--gold)}
+.about .btn{background:var(--navy);color:#fff;border-color:var(--navy)}.about .btn:hover{background:var(--steel);border-color:var(--steel)}
+@media(max-width:860px){.about{padding:56px 0 48px}.about .wrap{display:block}.ph{float:left;width:104px;margin:4px 18px 10px 0}.ph::after{inset:6px -6px -6px 6px}.about h2{font-size:30px;margin-bottom:10px}.about p{font-size:15px}.mats{clear:both;font-size:13.5px;margin:14px 0 20px}}
+/* estatua de fondo */
+.hero>.wrap{position:static!important}.hero>.wrap>div:first-child{position:relative;z-index:1}
+.scene{position:absolute!important;z-index:0;top:0;bottom:0;right:2%;width:52%;max-width:none!important;margin:0!important;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;padding-top:calc(var(--h) + 6px);opacity:.34;-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 88%);mask-image:linear-gradient(to bottom,#000 50%,transparent 88%)}
+.hero-img{height:118svh!important;max-height:none!important;width:auto!important;max-width:none!important;filter:none!important}
+@media(max-width:860px){.scene{right:0;left:0;width:100%;opacity:.2;padding-top:calc(var(--h) - 10px)}.hero-img{height:96svh!important;margin:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .hero-img{animation:none}.hero h1 .w i{transform:none}
 #dudas,#areas,#cierre{height:auto}.stage{position:static;height:auto;padding:80px 0}
@@ -211,8 +238,8 @@ body{line-height:1.62}
 <body>
 <!-- TODO: logo real del cliente (logo.webp) reemplaza el wordmark provisorio -->
 <header id="top"><div class="wrap">
- <a class="logo" href="#inicio"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16M6 7l-3 7h6zM18 7l-3 7h6zM3 14a3 2 0 0 0 6 0M15 14a3 2 0 0 0 6 0"/></svg>Estudio Jurídico R.G</a>
- <nav id="menu" aria-label="Principal"><a href="#areas">Áreas</a><a href="#metodo">Cómo trabajamos</a><a href="#dudas">Preguntas</a><a href="#cierre">Contacto</a></nav>
+ <a class="logo" href="#inicio"><img src="logo.webp" alt="" width="480" height="355">Estudio Jurídico R.G</a>
+ <nav id="menu" aria-label="Principal"><a href="#dudas">Preguntas</a><a href="#areas">Áreas</a><a href="#metodo">Cómo trabajamos</a><a href="#estudio">El estudio</a><a href="#cierre">Contacto</a></nav>
  <a class="btn pri wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a>
  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
 </div></header>
@@ -235,13 +262,13 @@ body{line-height:1.62}
    <p class="loc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>San Patricio del Chañar, Neuquén</p>
   </div>
   <div class="scene">
-   <img class="hero-img" src="balanza.webp" alt="Balanza de la justicia en bronce" width="994" height="1183" fetchpriority="high">
+   <img class="hero-img" src="estatua.webp" alt="Estatua de la Justicia en bronce azul y dorado" width="620" height="1315" fetchpriority="high">
   </div>
  </div>
  <div class="stats"><div class="wrap">
   <div class="stat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/></svg><div><b>Presencial y online</b>Atención en todo Neuquén</div></div>
   <div class="stat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16M6 7l-3 7h6zM18 7l-3 7h6zM3 14a3 2 0 0 0 6 0M15 14a3 2 0 0 0 6 0"/></svg><div><b>Familia · Civil · Sucesiones</b>Áreas principales</div></div>
-  <div class="stat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" stroke-width="2"/></svg><div><b>Lenguaje claro</b>Sin tecnicismos innecesarios</div></div>
+  <div class="stat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><circle cx="12" cy="13" r="2.5"/><path d="M10.5 15.2 10 19l2-1 2 1-.5-3.8"/></svg><div><b>Matrícula en 3 provincias</b>Neuquén, Río Negro, La Pampa y Federal</div></div>
   <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor"><use href="#wa"/></svg><div><b>Respuesta por WhatsApp</b>Consultá sin vueltas</div></div>
  </div></div>
  <div class="sheet">
@@ -279,6 +306,23 @@ body{line-height:1.62}
 </div></section>
 
 
+<!-- QUIÉN TE ATIENDE (TODO: validar texto con el estudio) -->
+<section class="about" id="estudio"><div class="wrap">
+ <div class="ph"><img src="perfil.webp" alt="Gomez Rosa, abogado/a del Estudio Jurídico R.G" width="760" height="950" loading="lazy"></div>
+ <div>
+  <p class="eyebrow">Quién te atiende</p>
+  <h2>Gomez Rosa</h2>
+  <p>Atiende personalmente cada consulta del estudio, en San Patricio del Chañar y online. Cada caso es una prioridad: te explicamos tus opciones con claridad y te acompañamos en cada paso.</p>
+  <ul class="mats">
+   <li>Colegio de Abogados y Procuradores de Neuquén · T°6 F°96 N°4172</li>
+   <li>Colegio de Abogados del Alto Valle Oeste, Río Negro · T°XIII F°6384</li>
+   <li>Colegio de Abogados y Procuradores de La Pampa · T°XIV F°073</li>
+   <li>Matrícula Federal · T°145 F°387</li>
+  </ul>
+  <a class="btn wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a>
+ </div>
+</div></section>
+
 <!-- ACTO 5 · CIERRE -->
 <section class="pin" id="cierre">
  <div class="stage"><div class="wrap">
@@ -289,7 +333,8 @@ body{line-height:1.62}
    <a class="btn pri wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Consultar por WhatsApp</a>
    <div class="contact">
     <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>estudiojuridicogomezrosa2025@gmail.com</span>
-    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>San Patricio del Chañar · presencial y online</span>
+    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=Malvinas+Argentinas+y+Encinas+368+San+Patricio+del+Cha%C3%B1ar+Neuqu%C3%A9n" target="_blank" rel="noopener">Malvinas Argentinas y Encinas 368, San Patricio del Chañar</a></span>
+    <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lunes a viernes de 8:30 a 16 h · presencial y online</span>
    </div>
   </div>
  </div></div>
@@ -297,9 +342,11 @@ body{line-height:1.62}
 </main>
 
 <footer><div class="wrap">
- <div><h4>Estudio Jurídico R.G</h4>Familia, Civil y Sucesiones en San Patricio del Chañar, Neuquén.</div>
+ <div><img class="flogo" src="logo-claro.webp" alt="Estudio Jurídico R.G" width="480" height="389" loading="lazy"></div>
+ <div><h4>Estudio</h4>Malvinas Argentinas y Encinas 368, San Patricio del Chañar, Neuquén.<br>Lunes a viernes de 8:30 a 16 h.<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Malvinas+Argentinas+y+Encinas+368+San+Patricio+del+Cha%C3%B1ar+Neuqu%C3%A9n" target="_blank" rel="noopener">Ver en Google Maps</a></div>
  <div><h4>Navegación</h4><a href="#areas">Áreas</a><a href="#metodo">Cómo trabajamos</a><a href="#dudas">Preguntas frecuentes</a></div>
  <div><h4>Contacto</h4><a class="wa" href="#" target="_blank" rel="noopener">WhatsApp 299 575-0597</a><a href="mailto:estudiojuridicogomezrosa2025@gmail.com">Email</a></div>
+ <p class="mat">Mat. CAYPN T°6 F°96 N°4172 · CAAVO T°XIII F°6384 · CAPLP T°XIV F°073 · Federal T°145 F°387</p>
  <div class="legal"><span>© 2026 Estudio Jurídico R.G · <a href="legal.html#aviso">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a href="legal.html#terminos">Términos</a></span><a href="https://iuremarketingabogados.com.ar/" target="_blank" rel="noopener">Diseño &amp; creación web · IURE</a></div>
 </div></footer>
 
