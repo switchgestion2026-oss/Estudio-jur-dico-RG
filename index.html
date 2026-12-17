@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5JKC77X2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2D4A'/%3E%3Cg fill='none' stroke='%23C9A24D' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' transform='translate%284 4%29'%3E%3Cpath d='M12 3v17M7 20h10M4 7h16M6 7l-3 7h6zM18 7l-3 7h6zM3 14a3 2 0 0 0 6 0M15 14a3 2 0 0 0 6 0'/%3E%3C/g%3E%3C/svg%3E">
@@ -405,6 +412,8 @@ const steps=[...document.querySelectorAll('.step')],track=$('#track');
 
 // WhatsApp flotante solo después del hero
 {const sl=$('.seal');sl.classList.add('hide');if('IntersectionObserver' in window){const io=new IntersectionObserver(([e])=>sl.classList.toggle('hide',e.isIntersecting),{threshold:.15});io.observe($('.hero'));}else sl.classList.remove('hide');}
+// GTM: clic en WhatsApp
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a)(window.dataLayer=window.dataLayer||[]).push({event:'whatsapp_click',cta_location:a.classList.contains('seal')?'flotante':(a.closest('section,header,footer')||{}).id||'header',link_url:a.href});});
 // menú
 const bg=$('.burger'),menu=$('#menu');
 bg.addEventListener('click',()=>{const o=menu.classList.toggle('open');bg.setAttribute('aria-expanded',o);});
